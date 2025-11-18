@@ -1,0 +1,2 @@
+# Smart Text Assistant Application
+

@@ -1,0 +1,19 @@
+已直接修改代码从环境变量读取 SMTP_ENABLED
+
+修改内容：
+- 绕过 settings 对象
+- 直接从 .env 文件读取 SMTP_ENABLED
+- 每次都强制重新加载环境变量
+
+现在请：
+1. 停止服务（Ctrl+C）
+2. 重新启动：python app/main.py
+3. 测试发送：curl -X POST "http://localhost:8000/api/v1/verification/send-code?account=3546710483@qq.com&code_type=register"
+
+预期日志：
+[DEBUG] SMTP_ENABLED from env = True
+[DEBUG] Attempting to send real email to 3546710483@qq.com
+✅ Email verification code sent successfully to 3546710483@qq.com
+
+立即重启！
+

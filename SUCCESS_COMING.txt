@@ -1,0 +1,25 @@
+找到根本问题了！
+
+问题：EmailService 从 settings 对象读取配置
+- settings.SMTP_USER 是空的（case_sensitive 问题）
+- 导致登录时邮箱地址为空
+
+解决：EmailService 现在直接从环境变量读取
+- 绕过 settings 对象
+- 每次都从 .env 文件读取最新配置
+
+现在重启服务：
+1. Ctrl+C 停止
+2. python app/main.py
+3. curl -X POST "http://localhost:8000/api/v1/verification/send-code?account=3546710483@qq.com&code_type=register"
+
+预期日志：
+[EmailService] Initialized with SMTP_USER=3546710483@qq.com
+Connecting to SMTP server smtp.qq.com:465 with SSL
+Logging in as 3546710483@qq.com
+SMTP login successful
+Email sent successfully to 3546710483@qq.com
+✅ Email verification code sent successfully!
+
+这次一定成功！
+
